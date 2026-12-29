@@ -66,7 +66,7 @@ section{padding-block:40px;border-bottom:1px solid var(--line)}
   <div class="board" aria-label="Where things stand">
     <div><span class="label">Senate from Jan 3</span><span class="big num"><span class="d">56</span>–<span class="r">44</span></span><span class="seatbar" aria-hidden="true"><i style="width:56%;background:var(--dem)"></i><i style="width:44%;background:var(--rep)"></i></span><span class="note">Democrats flipped 9 seats</span></div>
     <div><span class="label">Trump approval avg</span><span class="big num" id="appBig">–</span><span class="note" id="appNote"></span></div>
-    <div><span class="label">Days to Nov 7, 2028</span><span class="big num" id="days">–</span><span class="note">Updated <b id="upd">Dec 21, 2026</b></span></div>
+    <div><span class="label">Days to Nov 7, 2028</span><span class="big num" id="days">–</span><span class="note">Updated <b id="upd">Dec 29, 2026</b></span></div>
   </div>
 </header>
 <nav aria-label="Sections"><div class="wrap scroll"><a href="#news">News</a><a href="#president">2028 President</a><a href="#senate">2028 Senate</a><a href="#specials">Specials &amp; 2027</a><a href="#polls">Polls</a><a href="#sources">Sources</a></div></nav>
@@ -184,7 +184,7 @@ td.num,th.num{text-align:right}
   <div class="panel" style="margin-top:18px">
     <div class="head" style="margin:0"><h3>Trump job approval</h3><span class="label">each dot is one poll · line is the smoothed trend</span></div>
     <div id="chartApp"></div>
-    <p class="note">Published averages, mid-December: New York Times 36% approve / 60% disapprove (Dec 11); RealClearPolitics 37.9 / 59.7 (through Dec 14); Silver Bulletin 36.9% approve.</p>
+    <p class="note">Published averages, mid-December: New York Times 36% approve / 60% disapprove (Dec 11); RealClearPolitics 37.6 / 60.4 (Dec 17); Silver Bulletin 36.9% approve.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Field dates</th><th>Pollster</th><th>Sample</th><th class="num">Approve</th><th class="num">Disapprove</th></tr></thead><tbody id="appRows"></tbody></table></div>
   </div>
 </div></section>
@@ -263,32 +263,35 @@ const dt=s=>new Date(s+"T12:00:00");
 const fmt=s=>dt(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
 
 const NEWS=[
- {d:"2026-12-20",t:"2028",p:"R",h:"Rubio leaning against a 2028 run if Vance enters",s:"People familiar with his thinking say the Secretary of State is inclined to stay out, citing his friendship with the Vice President and a tougher climate for Republicans in 2028, even as donors press him and new polls show him competitive.",u:"https://www.newstribune.com/news/2026/dec/20/rubio-leaning-against-running-in-2028-if-vance/",src:"News Tribune"},
- {d:"2026-12-19",t:"Congress",h:"Senate Democrats name North Carolina and Wisconsin as top 2028 targets",s:"DSCC chair Kirsten Gillibrand says the seats held by Ted Budd and Ron Johnson are the party's best pickup chances as Democrats talk openly about a 60-seat majority.",u:"https://journalarta.com/en/2026/12/19/gillibrand-targets-north-carolina-wisconsin-2028-senate/",src:"Journal Arta"},
- {d:"2026-12-18",t:"2028",p:"R",h:"Trump floats a Vance-Rubio ticket again",s:"The President revived the idea of the two running together as primary polling between them tightens.",u:"https://www.uspresidentialelectionnews.com/2026/12/trump-again-floats-a-vance-rubio-ticket-for-2028/",src:"Election Central"},
- {d:"2026-12-18",t:"2028",p:"D",h:"Khanna and Beshear look closest to launching",s:"Rep. Ro Khanna appears headed for a January announcement as the progressive standard-bearer, while Kentucky Gov. Andy Beshear has held a strategy session with more than 100 potential supporters.",u:"https://washingtonmonthly.com/2026/12/18/2028-democratic-primary-khanna-beshear/",src:"Washington Monthly"},
- {d:"2026-12-16",t:"White House",h:"Marquette: Trump approval falls to 32%",s:"Only 12% of adults strongly approve, down from 29% early in 2025. An AP-NORC survey the same month put approval at 30%.",u:"https://www.ibtimes.co.uk/marquette-poll-finds-only-12-strongly-approve-trump-down-29-early-2025-1839518",src:"IBTimes"},
- {d:"2026-12-16",t:"2028",p:"D",h:"Most Democrats say Harris should not run again",s:"In a Washington Post-Ipsos poll, 54% of Democratic voters said she should not run. She tied Pete Buttigieg for first at 9% in a 15-name field, with 40% undecided.",u:"https://abc7news.com/story/poll-more-half-democrats-dont-think-former-vp-kamala-harris-should-run-president/20167097/",src:"ABC7"},
- {d:"2026-12-13",t:"2028",p:"R",h:"NBC poll: Vance and Rubio tied at 32%",s:"The two lead the GOP field at roughly double Ron DeSantis's support, with Ted Cruz at 4% and Rand Paul at 3%.",u:"https://www.washingtonexaminer.com/news/campaigns/presidential/4832950/jd-vance-marco-rubio-2028-gop-primary-poll/",src:"Washington Examiner"},
- {d:"2026-12-11",t:"Congress",h:"Shutdown averted; most agencies funded through March 19",s:"Congress sent the President a stopgap bill ahead of the Dec. 11 deadline, setting up another funding fight early in the new Democratic Congress.",u:"https://www.atlantanewsfirst.com/video/2026/10/12/early-voting-begin-tuesday-georgia/?outputType=amp",src:"Atlanta News First"},
- {d:"2026-12-08",t:"2028",p:"D",h:"Ocasio-Cortez will run for Senate, not president",s:"She announced a 2028 bid for the New York seat Chuck Schumer is giving up, removing one of the most-polled names from the presidential field.",u:"https://2028tracker.com/",src:"2028 Tracker"},
- {d:"2026-12-06",t:"Congress",h:"Schumer won't seek a sixth term",s:"The incoming majority leader, 76, says the 120th Congress will be his last, opening a New York seat and a future leadership race.",u:"https://www.kptv.com/2026/12/06/week-ahead-washington-december-6/?outputType=amp",src:"Gray DC"},
- {d:"2026-11-18",t:"Congress",h:"Peltola wins Alaska, sealing a 56-44 Democratic Senate",s:"The last uncalled race made it nine Republican-held seats flipped, the party's biggest midterm Senate gain in nearly 70 years.",u:"https://www.wpxi.com/news/politics/democrats-flipped-9/D2BOROOJZA34BH7KMC35JLKDWM/",src:"AP via WPXI"}
+ {d:"2026-12-29",t:"2028",p:"R",h:"Vance keeps a low profile on the Cuba strikes",s:"The Vice President was absent as Trump explained the strikes at Mar-a-Lago with Rubio and Defense Secretary Pete Hegseth beside him, The Guardian reports. The Bulwark reads it as a sign of a growing Rubio-Vance divide.",u:"https://politicalwire.com/2026/12/29/vance-keeps-low-profile-over-trumps-cuba-attack/",src:"Political Wire, citing The Guardian and The Bulwark"},
+ {d:"2026-12-29",t:"2028",p:"D",h:"Shapiro pushes to double Pennsylvania's minimum wage to $15",s:"With a new Democratic trifecta in Harrisburg, the governor is seeking a record-building win ahead of a likely 2028 bid, Axios reports. The push also draws criticism from the left that $15 does not go far enough.",u:"https://politicalwire.com/2026/12/29/shapiro-faces-the-left-in-first-big-2028-test/",src:"Political Wire, citing Axios"},
+ {d:"2026-12-29",t:"Congress",h:"Democrats revive a push to rein in the Supreme Court",s:"Incoming House and Senate leaders are signaling changes as Democrats take control of Congress in January, Axios reports. How far they will go remains unclear.",u:"https://politicalwire.com/2026/12/29/democrats-renew-push-for-supreme-court-reform/",src:"Political Wire, citing Axios"},
+ {d:"2026-12-28",t:"2028",h:"Cuba strikes split the 2028 field along party lines",s:"Rubio backed the strikes, while Vance did not publicly defend them. Ossoff, Beshear, Buttigieg, Khanna and Harris were among Democrats who criticized them, and Khanna called for Trump's impeachment, The New York Times reports.",u:"https://www.deccanherald.com/world/httpswwwnytimescom20261228uspoliticscuba-us-strikes-2028-potential-president-candidateshtml-4270809",src:"Deccan Herald, via The New York Times"},
+ {d:"2026-12-28",t:"Congress",h:"Democrats plan war powers votes as most Republicans back the Cuba strikes",s:"Hakeem Jeffries vowed to advance a war powers resolution and Chuck Schumer called the strikes \u201creckless military adventurism.\u201d John Thune and Ted Cruz backed them, while Republicans Thomas Massie and Brian Fitzpatrick questioned their legality, CBS News reports.",u:"https://www.cbsnews.com/news/cuba-strikes-trump-havana-congress-reactions-war-powers/",src:"CBS News"},
+ {d:"2026-12-28",t:"White House",h:"U.S. strikes Cuban sites near Havana's port, citing a drone threat",s:"Predawn strikes Monday hit four warehouse units that Trump said held Cuban drones posing a \u201cnew and deadly threat.\u201d Trump warned \u201cour patience is not unlimited,\u201d though officials said no further strikes are planned.",u:"https://www.cbsnews.com/news/cuba-strikes-trump-havana-congress-reactions-war-powers/",src:"CBS News"},
+ {d:"2026-12-27",t:"White House",h:"Trump's veto of Epstein files bill claims sweeping executive privilege",s:"Rejecting legislation to release more Epstein documents, Trump wrote that Congress cannot use laws to limit presidential control over confidential executive branch information. The Washington Post reports the claim could shield presidents from much congressional oversight.",u:"https://politicalwire.com/2026/12/27/trump-asserts-sweeping-executive-privilege-in-veto/",src:"Political Wire, citing The Washington Post"},
+ {d:"2026-12-27",t:"2028",p:"D",h:"Warnock urges Democrats to look South for a 2028 nominee",s:"Pointing to November gains in Republican strongholds, the Georgia senator is urging Democrats to \u201ckeep their eyes on the Deep South,\u201d the Washington Post reports.",u:"https://politicalwire.com/2026/12/27/warnock-makes-a-case-for-a-southerner-to-run-in-2028/",src:"Political Wire, citing The Washington Post"},
+ {d:"2026-12-27",t:"2028",p:"R",h:"DeSantis expected to turn back to the national stage",s:"The Guardian reports the outgoing Florida governor is regaining influence in the GOP after Democrats flipped governorships in five states, including Georgia, Kansas and Texas.",u:"https://politicalwire.com/2026/12/27/is-ron-desantis-the-true-maga-heir/",src:"Political Wire, citing The Guardian"},
+ {d:"2026-12-27",t:"Congress",h:"Final pre-holiday confirmations likely close out Trump's judicial push",s:"The Senate confirmed three more judicial nominees before the break, with the last vote at 3 a.m. About one in three federal judges are now Trump nominees, and the incoming 56-44 Democratic majority can block new picks, the Washington Post reports.",u:"https://politicalwire.com/2026/12/27/trumps-reshaping-of-the-judiciary-is-winding-down/",src:"Political Wire, citing The Washington Post"},
+ {d:"2026-12-27",t:"White House",h:"Dominican Republic seizes Cuba-bound diesel as Rand Paul opposes military action",s:"Authorities seized 70,000 gallons of diesel headed to Cuba amid U.S. pressure on the island. Sen. Rand Paul warned against starting a new military conflict while lawmakers work to end an earlier one, CBS News reported.",u:"https://politicalwire.com/2026/12/27/dominican-republic-confiscates-diesel-headed-to-cuba/",src:"Political Wire, citing CBS News"},
+ {d:"2026-12-26",t:"White House",h:"U.S. moves a warship and refueling tankers toward Cuba as Trump weighs options",s:"A Navy warship was spotted off Cuba and more than a dozen Air Force refueling tankers arrived at Florida bases, CNN reported. Steve Bannon said he backs change in Cuba but opposes using military force to bring it about.",u:"https://politicalwire.com/2026/12/26/u-s-flexes-military-muscle/",src:"Political Wire, citing CNN and The Wrap"},
 ];
 
 const CANDS=[
- {n:"JD Vance",p:"R",role:"Vice President; former Ohio senator",st:"Expected to run",go:1,bio:"Elected to the Senate from Ohio in 2022 and to the vice presidency in 2024. Widely treated as the heir to Trump's coalition.",pos:["Runs on the Trump agenda: tariffs, immigration enforcement, America First foreign policy","Has not confirmed a run and brushed off earlier speculation"],late:["Dec 18","Trump again floated a Vance-Rubio ticket"],poll:[32,"NBC News/SurveyMonkey, Nov 16 to Dec 7"]},
- {n:"Marco Rubio",p:"R",role:"Secretary of State; former Florida senator",st:"Leaning against if Vance runs",bio:"Senator from 2011 to 2025 and a 2016 presidential candidate. Became Secretary of State in 2025.",pos:["Hawkish foreign policy, including on Venezuela and Iran","Has said he loves both of his jobs and sidestepped 2028 questions"],late:["Dec 20","Reported to be leaning against running, despite donor pressure"],poll:[32,"NBC News/SurveyMonkey, Nov 16 to Dec 7"]},
- {n:"Ron DeSantis",p:"R",role:"Outgoing Governor of Florida",st:"Weighing",bio:"Two-term governor and 2024 presidential candidate. Leaves office in January.",pos:["Points to Florida, where Republicans held the governorship and a Senate seat in 2026","Pitches himself as free of the administration ties Vance and Rubio carry"],late:["Dec 4","Ranks third in most GOP primary polls"],poll:[14,"Economist/YouGov, Nov 2026"]},
- {n:"Donald Trump Jr.",p:"R",role:"Businessman; son of the President",st:"Mentioned",bio:"Executive at the Trump Organization and a prominent MAGA voice on media and the campaign trail.",pos:["Aligned with his father's agenda","No public 2028 plans"],late:["Nov 23","Placed third in a Harvard CAPS/Harris poll"],poll:[17,"Harvard CAPS/Harris, Nov 20 to 23"]},
- {n:"Kamala Harris",p:"D",role:"Former Vice President; 2024 nominee",st:"Weighing",bio:"Senator from California, then Vice President from 2021 to 2025. Passed on the 2026 California governor's race.",pos:["2024 platform: abortion rights, lower housing and grocery costs, child tax credit","Says she is still thinking about 2028"],late:["Dec 16","54% of Democrats in a Post-Ipsos poll say she should not run"],poll:[9,"Washington Post-Ipsos, Dec 4 to 8 (tied 1st)"]},
- {n:"Pete Buttigieg",p:"D",role:"Former Transportation Secretary",st:"Weighing",bio:"Former South Bend, Ind., mayor and 2020 candidate. Passed on a 2026 Michigan Senate or governor run.",pos:["Infrastructure and transportation investment","Frequent voice making the Democratic case on conservative media"],late:["Dec 16","Tied for first in the Post-Ipsos poll"],poll:[9,"Washington Post-Ipsos, Dec 4 to 8 (tied 1st)"]},
- {n:"Gavin Newsom",p:"D",role:"Outgoing Governor of California",st:"Weighing; out if Harris runs",bio:"Two-term governor, formerly lieutenant governor and San Francisco mayor. Leaves office in January.",pos:["Led California's 2025 redistricting response to Texas","Says he would not run if Harris does, calling a two-Californian race a gift to rivals"],late:["Sep 15","Told CNN, \u201cI wouldn't run if she ran\u201d"],poll:[7,"Washington Post-Ipsos, Dec 4 to 8"]},
- {n:"Jon Ossoff",p:"D",role:"U.S. Senator, Georgia",st:"Dismissing talk",bio:"Won reelection in Georgia in November, a state Trump carried in 2024.",pos:["Ran on unity and cost of living","Has brushed off 2028 speculation"],late:["Dec 8","Led prediction-market odds for the nomination"],poll:[7,"Washington Post-Ipsos, Dec 4 to 8"]},
- {n:"Josh Shapiro",p:"D",role:"Governor of Pennsylvania",st:"Weighing",bio:"Reelected in November by 22 points over Stacy Garrity, helping flip the state Senate.",pos:["A get-things-done, technocratic governing brand","Battleground-state electability"],late:["Nov 5","Faced 2028 questions the morning after his win"],poll:null},
- {n:"Andy Beshear",p:"D",role:"Governor of Kentucky",st:"Preparing a run",go:1,bio:"Two-term governor of a deep-red state; term-limited in 2027.",pos:["A moderate who wins in Trump country","Electability as the core pitch"],late:["Dec 18","Held a strategy session with 100+ potential supporters"],poll:null},
- {n:"Ro Khanna",p:"D",role:"U.S. Representative, California",st:"Launch expected January",go:1,bio:"Silicon Valley House member since 2017 and the target of a post-midterm draft campaign.",pos:["Medicare for All and taxing billionaire wealth","Abolishing ICE"],late:["Dec 18","Appears headed for a January launch"],poll:null},
- {n:"Wes Moore",p:"D",role:"Governor of Maryland",st:"Mentioned",bio:"Won a decisive second term in November.",pos:["Economic mobility and service","Has not announced 2028 plans"],late:["Nov 4","Named among 2028 prospects after reelection"],poll:null}
+ {n:"JD Vance",p:"R",role:"Vice President; former Ohio senator",st:"Expected to run",go:1,bio:"Elected to the Senate from Ohio in 2022 and to the vice presidency in 2024. Widely treated as the heir to Trump's coalition.",pos:["Runs on the Trump agenda: tariffs, immigration enforcement, America First foreign policy","Says he will decide on a run next year"],late:["Dec 29","Absent from Trump's Cuba strike briefing; his office did not comment on the strikes"],poll:[34,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Marco Rubio",p:"R",role:"Secretary of State; former Florida senator",st:"Leaning against if Vance runs",bio:"Senator from 2011 to 2025 and a 2016 presidential candidate. Became Secretary of State in 2025.",pos:["Hawkish foreign policy, including on Venezuela and Iran","Has said he loves both of his jobs and sidestepped 2028 questions"],late:["Dec 28","Stood with Trump at Mar-a-Lago and defended the Cuba strikes"],poll:[31,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Ron DeSantis",p:"R",role:"Outgoing Governor of Florida",st:"Weighing",bio:"Two-term governor and 2024 presidential candidate. Leaves office in January.",pos:["Points to Florida, where Republicans held the governorship and a Senate seat in 2026","Pitches himself as free of the administration ties Vance and Rubio carry"],late:["Dec 27","The Guardian reports he is expected to turn back to the national stage"],poll:[12,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Donald Trump Jr.",p:"R",role:"Businessman; son of the President",st:"Mentioned",bio:"Executive at the Trump Organization and a prominent MAGA voice on media and the campaign trail.",pos:["Aligned with his father's agenda","No public 2028 plans"],late:["Dec 14","Placed fourth at 7% in an Echelon Insights poll"],poll:[7,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Kamala Harris",p:"D",role:"Former Vice President; 2024 nominee",st:"Weighing",bio:"Senator from California, then Vice President from 2021 to 2025. Passed on the 2026 California governor's race.",pos:["2024 platform: abortion rights, lower housing and grocery costs, child tax credit","Says she is still thinking about 2028"],late:["Dec 28","Criticized the Cuba strikes as costly and illegal, per The New York Times"],poll:[21,"Echelon Insights, Dec 10 to 14 (1st)"]},
+ {n:"Pete Buttigieg",p:"D",role:"Former Transportation Secretary",st:"Weighing",bio:"Former South Bend, Ind., mayor and 2020 candidate. Passed on a 2026 Michigan Senate or governor run.",pos:["Infrastructure and transportation investment","Frequent voice making the Democratic case on conservative media"],late:["Dec 28","Wrote that a bad regime does not justify sending troops to war in Cuba"],poll:[14,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Gavin Newsom",p:"D",role:"Outgoing Governor of California",st:"Weighing; out if Harris runs",bio:"Two-term governor, formerly lieutenant governor and San Francisco mayor. Leaves office in January.",pos:["Led California's 2025 redistricting response to Texas","Says he would not run if Harris does, calling a two-Californian race a gift to rivals"],late:["Sep 15","Told CNN, \u201cI wouldn't run if she ran\u201d"],poll:[16,"Echelon Insights, Dec 10 to 14 (2nd)"]},
+ {n:"Jon Ossoff",p:"D",role:"U.S. Senator, Georgia",st:"Reportedly reconsidering",bio:"Won reelection in Georgia in November, a state Trump carried in 2024.",pos:["Ran on unity and cost of living","Said during the midterms he had \u201czero interest\u201d in running for president"],late:["Dec 28","Called the Cuba strikes \u201crash and self-indulgent\u201d and sought sworn testimony from Rubio and Hegseth"],poll:[9,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Josh Shapiro",p:"D",role:"Governor of Pennsylvania",st:"Weighing",bio:"Reelected in November by 22 points over Stacy Garrity, helping flip the state Senate.",pos:["A get-things-done, technocratic governing brand","Battleground-state electability"],late:["Dec 29","Pushing to double Pennsylvania's minimum wage to $15, Axios reports"],poll:[4,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Andy Beshear",p:"D",role:"Governor of Kentucky",st:"Preparing a run",go:1,bio:"Two-term governor of a deep-red state; term-limited in 2027.",pos:["A moderate who wins in Trump country","Electability as the core pitch"],late:["Dec 28","Called the Cuba strikes \u201cunnecessary, reckless\u201d"],poll:[3,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Ro Khanna",p:"D",role:"U.S. Representative, California",st:"Launch expected January",go:1,bio:"Silicon Valley House member since 2017 and the target of a post-midterm draft campaign.",pos:["Medicare for All and taxing billionaire wealth","Abolishing ICE"],late:["Dec 28","Called for Trump's impeachment over the Cuba strikes; launch still expected in January"],poll:[1,"Echelon Insights, Dec 10 to 14"]},
+ {n:"JB Pritzker",p:"D",role:"Governor of Illinois",st:"Launch reported for 2027",bio:"Won a third term in November 2026. Was on the 2024 vice presidential short list before Harris chose Tim Walz.",pos:["Record includes a higher minimum wage, an assault-style weapons ban and legal marijuana","Argues Democrats should confront Trump aggressively"],late:["Dec 15","Puck reported he is likely to launch a campaign in the new year"]},
+ {n:"Wes Moore",p:"D",role:"Governor of Maryland",st:"Mentioned",bio:"Won a decisive second term in November.",pos:["Economic mobility and service","Has not announced 2028 plans"],late:["Nov 4","Named among 2028 prospects after reelection"],poll:[1,"Echelon Insights, Dec 10 to 14"]},
+ {n:"Mark Kelly",p:"D",role:"U.S. Senator, Arizona",st:"Undecided",bio:"Represents Arizona, a state Trump carried, and is up for reelection himself in 2028.",pos:["Says he has not decided on a presidential run","Has hired a veteran campaign operative for a key political role"],late:["Dec 21","Hired political staff while staying undecided"],poll:[6,"Echelon Insights, Dec 10 to 14"]}
 ];
 
 const SEATS=[
@@ -310,23 +313,26 @@ const SEATS=[
 
 const EVENTS=[
  {d:"Jan 26, 2027",k:"State special",t:"Florida Senate District 39 and House Districts 111, 112",x:"Special primaries in Miami-Dade; generals on April 6."},
+ {d:"Feb 2, 2027",k:"State special",t:"Texas House District 93",x:"Tarrant County seat; the November winner was ruled ineligible. Early voting Jan 20 to 29."},
  {d:"Feb 6, 2027",k:"State special",t:"Louisiana House District 77",x:"Special primary in St. Tammany Parish; runoff March 13 if needed."},
  {d:"Mar 19, 2027",k:"Deadline",t:"Federal funding runs out",x:"Most agencies are funded only through this date."},
  {d:"May 18, 2027",k:"Primary",t:"Kentucky governor primaries",x:"Open seat; Andy Beshear is term-limited. General Nov 2."},
  {d:"Aug 3, 2027",k:"Primary",t:"Mississippi governor primaries",x:"Open seat; Tate Reeves is term-limited. General Nov 2."},
- {d:"Aug 10, 2027",k:"U.S. Senate special",t:"Minnesota Senate special primary",x:"Amy Klobuchar was elected governor; an appointee serves until the Nov 2 special. Winner serves to 2031."},
+ {d:"Aug 10, 2027",k:"U.S. Senate special",t:"Minnesota Senate special primary",x:"Gov.-elect Klobuchar appointed Rep. Kelly Morrison, who is expected to run in the Nov 2 special. Winner serves to 2031."},
  {d:"Oct 9, 2027",k:"Primary",t:"Louisiana governor open primary",x:"Jeff Landry is eligible for another term. General Nov 20."},
  {d:"Nov 2, 2027",k:"Election Day",t:"Kentucky and Mississippi governors, Minnesota Senate special",x:"The main off-year test for both parties."},
  {d:"Nov 7, 2028",k:"U.S. Senate special",t:"Tennessee Senate special",x:"Held with the presidential election to fill Blackburn's seat."}
 ];
 
 const GOP=[
+ {p:"J.L. Partners",d:"Released Dec 24 · 502 likely Republican primary voters, 16-name ballot",v:[["Vance",38],["Rubio",26],["DeSantis",7],["RFK Jr.",7],["Carlson",3]]},
+ {p:"Yale Youth Poll",d:"Released Dec 14 · fall survey of 3,413 registered voters",v:[["Rubio",28],["Vance",26],["DeSantis",15]]},
+ {p:"Echelon Insights",d:"Dec 10 to 14 · 398 Republican and Republican-leaning voters",v:[["Vance",34],["Rubio",31],["DeSantis",12],["Trump Jr.",7],["Cruz",4]]},
  {p:"NBC News/SurveyMonkey",d:"Nov 16 to Dec 7",v:[["Vance",32],["Rubio",32],["DeSantis",16,"about half of the leaders, per NBC"],["Cruz",4],["Paul",3],["Christie",1]]},
  {p:"Economist/YouGov",d:"Nov 2026",v:[["Vance",40],["Rubio",33],["DeSantis",14]]},
- {p:"Harvard CAPS/Harris",d:"Nov 20 to 23",v:[["Vance",37],["Rubio",28],["Trump Jr.",17]]},
- {p:"Emerson College",d:"Nov 14 to 16",v:[["Rubio",36],["Vance",20],["DeSantis",7]]}
+ {p:"Harvard CAPS/Harris",d:"Nov 20 to 23",v:[["Vance",37],["Rubio",28],["Trump Jr.",17]]}
 ];
-const DEM={p:"Washington Post-Ipsos",d:"Dec 4 to 8 · 965 Democratic and Democratic-leaning RVs · ±3.2",v:[["Harris",9],["Buttigieg",9],["Ocasio-Cortez",8],["Newsom",7],["Ossoff",7],["No preference",40]]};
+const DEM={p:"Echelon Insights",d:"Dec 10 to 14 · 514 Democratic and Democratic-leaning voters",v:[["Harris",21],["Newsom",16],["Buttigieg",14],["Ossoff",9],["El-Sayed",7],["Kelly",6],["Shapiro",4],["Booker",4]]};
 
 const APP=[
  {p:"Reuters/Ipsos",s:"2026-09-17",e:"2026-09-20",pop:"A",a:32,b:66},{p:"CNN/SSRS",s:"2026-09-16",e:"2026-09-17",pop:"A",a:33,b:67},
@@ -336,9 +342,17 @@ const APP=[
  {p:"Rasmussen Reports",s:"2026-10-01",e:"2026-10-07",pop:"LV",a:41,b:58},
  {p:"TIPP Insights",s:"2026-11-23",e:"2026-11-25",pop:"A",n:1464,a:null,b:null,net:-18},
  {p:"NBC News/SurveyMonkey",s:"2026-11-20",e:"2026-12-08",pop:"A",n:20252,a:42,b:58},
+ {p:"Emerson College",s:"2026-12-06",e:"2026-12-07",pop:"Voters",n:1000,a:35,b:57},
  {p:"Marquette Law School",s:"2026-12-02",e:"2026-12-09",pop:"A",n:1006,a:32,b:68},
  {p:"AP-NORC",s:"2026-12-04",e:"2026-12-07",pop:"A",n:1197,a:30,b:69},
- {p:"Reuters/Ipsos",s:"2026-12-10",e:"2026-12-13",pop:"A",a:32,b:65}
+ {p:"Reuters/Ipsos",s:"2026-12-10",e:"2026-12-13",pop:"A",n:1514,a:32,b:65},
+ {p:"Fox News",s:"2026-12-11",e:"2026-12-14",pop:"RV",n:1001,a:38,b:62},
+ {p:"American Research Group",s:"2026-12-16",e:"2026-12-20",pop:"A",n:1100,a:28,b:69},
+ {p:"Quinnipiac",s:"2026-12-10",e:"2026-12-14",pop:"RV",n:1054,a:37,b:57},
+ {p:"RMG Research/Napolitan News",s:"2026-12-04",e:"2026-12-15",pop:"RV",n:2000,a:43,b:55},
+ {p:"Economist/YouGov",s:"2026-12-18",e:"2026-12-21",pop:"A",n:1583,a:33,b:62},
+ {p:"Morning Consult",s:"2026-12-18",e:"2026-12-20",pop:"RV",n:2209,a:42,b:56},
+ {p:"Rasmussen Reports",s:"2026-12-17",e:"2026-12-23",pop:"LV",n:1500,a:40,b:57}
 ].filter(x=>x.a!=null);
 
 const SRC=[
@@ -361,7 +375,54 @@ const SRC=[
  ["Newsweek: Every pollster at a record low","https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639"],
  ["National Security Journal: AP-NORC and Reuters/Ipsos","https://nationalsecurityjournal.org/donald-trumps-poll-numbers-have-crashed-so-hard-that-only-three-in-ten-americans-now-support-him/"],
  ["USA Today via Yahoo: NBC approval poll","https://www.yahoo.com/news/articles/trump-approval-rating-poll-finds-224346966.html"],
- ["2028 Tracker","https://2028tracker.com/"]
+ ["2028 Tracker","https://2028tracker.com/"],
+ ["ABC News: Chip export control package passes","https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"],
+ ["Political Wire: ARG approval poll","https://politicalwire.com/2026/12/21/trumps-approval-sinks-to-28/"],
+ ["Twitchy: DeSantis camp denies 2028 report","https://twitchy.com/justmindy/2026/12/21/desantis-says-he-wont-run-for-president-or-will-he-n2435599"],
+ ["Fox 7 Austin: Texas House District 93 special","https://www.fox7austin.com/news/gov-abbott-sets-special-election-texas-house-district-93-after-winner-ruled-ineligible"],
+ ["KCTV5: Klobuchar appoints Kelly Morrison","https://www.kctv5.com/2026/12/21/heres-who-minnesota-gov-elect-amy-klobuchar-is-appointing-replace-her-senate/"],
+ ["Just Security: Early Edition, Dec 22","https://www.justsecurity.org/180354/early-edition-december-22-2026/"],
+ ["AZFamily: Mark Kelly hires political staff","https://azfamily.com/2026/12/22/mark-kelly-hires-political-staff-while-undecided-2028-run"],
+ ["WJLA: Vance heckled at AmericaFest","https://wjla.com/news/nation-world/never-vance-chants-disrupt-vice-presidents-speech-at-turning-point-usa-event"],
+ ["Townhall: AmericaFest 2028 straw poll","https://townhall.com/news/frank-camp/2026/12/21/amfest-2028-poll-shows-one-republican-falling-a-shocking-40-points-n2688468"],
+ ["Yahoo News: Epstein veto override and December polls","https://www.yahoo.com/news/politics/articles/polls-show-disapproval-trump-congress-184248401.html"],
+ ["Yahoo News: Echelon Insights 2028 primary poll","https://www.yahoo.com/news/politics/articles/poll-finds-2-republicans-essentially-191151541.html"],
+ ["Polling Forecast: Echelon Insights Democratic primary","https://www.pollingforecast.com/us/polls/1001818"],
+ ["VIN News: Shapiro in early primary polls","https://vinnews.com/2026/12/22/pennsylvania-gov-josh-shapiro-trails-leading-democrats-in-early-2028-primary-polls"],
+ ["Economist/YouGov toplines, Dec 18 to 21","https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_kMQ3x3d.pdf"],
+ ["Politico via Yahoo News: DeSantis on 2028","https://www.yahoo.com/news/politics/articles/coy-future-desantis-2028-message-021341677.html"],
+ ["NPR via KUNC: Congress closes, childcare proposal","https://www.kunc.org/npr-news/2026-12-22/119th-congress-comes-to-a-close-and-trump-aims-to-expand-federal-childcare-program"],
+ ["State Journal-Register via Yahoo: Pritzker likely to launch","https://www.yahoo.com/news/politics/articles/pritzker-likely-announce-presidential-bid-155419330.html"],
+ ["MassLive via Yahoo: Emerson national poll","https://www.yahoo.com/news/politics/articles/5-democrats-advantage-over-vance-140113276.html"],
+ ["National Security Journal: ARG approval poll","https://nationalsecurityjournal.org/donald-trump-just-broke-his-own-record-and-not-in-a-good-way-his-approval-fell-to-28-args-lowest-in-either-of-his-terms/"],
+ ["Political Wire: Rubio's donors see a 2028 opening","https://politicalwire.com/2026/12/24/marco-rubios-donors-see-2028-opening/"],
+ ["Political Wire: Draft campaigns for 2028 Democrats","https://politicalwire.com/2026/12/24/draft-campaigns-urge-likely-2028-contenders-to-run/"],
+ ["Political Wire: Trump on Cuba decision","https://politicalwire.com/2026/12/24/trump-says-well-figure-out-cuba-soon/"],
+ ["Newsmax via Yahoo: Farm bill and outreach to Democrats","https://www.yahoo.com/news/politics/articles/trump-white-house-eyes-bipartisan-164440767.html"],
+ ["Quinnipiac University national poll, Dec 16","https://poll.qu.edu/images/polling/us/us12162026_uluv73.pdf"],
+ ["Palm Beach Post via Yahoo: Year-end approval polls","https://www.yahoo.com/news/politics/articles/comes-end-donald-trumps-approval-191011038.html"],
+ ["Political Wire: Trump will sign export controls bill","https://politicalwire.com/2026/12/24/trump-will-sign-export-controls-bill/"],
+ ["Political Wire: New Mexico becomes 2028's wild card","https://politicalwire.com/2026/12/24/new-mexico-becomes-2028s-wild-card/"],
+ ["Political Wire: U.S. military moves near Cuba","https://politicalwire.com/2026/12/26/u-s-flexes-military-muscle/"],
+ ["Political Wire: Bannon warns against military action in Cuba","https://politicalwire.com/2026/12/26/steve-bannon-warns-trump-against-military-action-in-cuba/"],
+ ["Political Wire: Jon Ossoff faces 2028 buzz","https://politicalwire.com/2026/12/26/jon-ossoff-faces-2028-buzz/"],
+ ["Political Wire: Embassy vacancies","https://politicalwire.com/2026/12/26/trump-faces-nearly-100-vacancies-in-embassy-posts/"],
+ ["Conservative Institute: J.L. Partners GOP primary poll","https://conservativeinstitute.org/politics/vance-leads-rubio-51-to-35-among-likely-2028-gop-primary-voters.htm"],
+ ["Political Wire: Trump asserts sweeping executive privilege in veto","https://politicalwire.com/2026/12/27/trump-asserts-sweeping-executive-privilege-in-veto/"],
+ ["Political Wire: Warnock makes a case for a Southerner in 2028","https://politicalwire.com/2026/12/27/warnock-makes-a-case-for-a-southerner-to-run-in-2028/"],
+ ["Political Wire: Is Ron DeSantis the true MAGA heir?","https://politicalwire.com/2026/12/27/is-ron-desantis-the-true-maga-heir/"],
+ ["Political Wire: Trump's reshaping of the judiciary winds down","https://politicalwire.com/2026/12/27/trumps-reshaping-of-the-judiciary-is-winding-down/"],
+ ["Political Wire: Dominican Republic seizes Cuba-bound diesel","https://politicalwire.com/2026/12/27/dominican-republic-confiscates-diesel-headed-to-cuba/"],
+ ["Political Wire: Rand Paul on Cuba","https://politicalwire.com/2026/12/26/another-bonus-quote-of-the-day-226/"],
+ ["Daily Beast: Yale Youth Poll 2028 primaries","https://www.thedailybeast.com/jd-vance-gets-a-rude-awakening-in-new-2028-poll"],
+ ["CBS News: Congress reacts to the Cuba strikes","https://www.cbsnews.com/news/cuba-strikes-trump-havana-congress-reactions-war-powers/"],
+ ["Deccan Herald via The New York Times: Cuba strikes divide 2028 hopefuls","https://www.deccanherald.com/world/httpswwwnytimescom20261228uspoliticscuba-us-strikes-2028-potential-president-candidateshtml-4270809"],
+ ["Fox News: Khanna calls for impeachment over Cuba","https://www.foxnews.com/politics/ro-khanna-condemns-cuba-strike-says-democrats-must-impeach-trump-they-take-congress-january"],
+ ["Political Wire: Cuba strike serves Trump's hemispheric vision","https://politicalwire.com/2026/12/28/cuba-strike-serves-trumps-hemispheric-vision/"],
+ ["Political Wire: Vance keeps low profile over Cuba attack","https://politicalwire.com/2026/12/29/vance-keeps-low-profile-over-trumps-cuba-attack/"],
+ ["Political Wire: Shapiro faces the left in first big 2028 test","https://politicalwire.com/2026/12/29/shapiro-faces-the-left-in-first-big-2028-test/"],
+ ["Political Wire: Democrats renew push for Supreme Court reform","https://politicalwire.com/2026/12/29/democrats-renew-push-for-supreme-court-reform/"],
+ ["Poliwave: Trump approval poll list (Morning Consult, Rasmussen)","https://www.poliwave.com/us/approval/donald-trump"]
 ];
 
 /* masthead */
@@ -422,7 +483,7 @@ function gop(){
 }
 $("selR").innerHTML=GOP.map((g,i)=>`<button type="button">${esc(g.p.split("/")[0])}</button>`).join("");
 document.querySelectorAll("#selR button").forEach((b,i)=>b.addEventListener("click",()=>{gi=i;gop()}));
-$("barsD").innerHTML=bars(DEM.v,"var(--dem)");$("noteD").textContent=DEM.p+", "+DEM.d+". Fifteen names were offered; only the leaders were published.";
+$("barsD").innerHTML=bars(DEM.v,"var(--dem)");$("noteD").textContent=DEM.p+", "+DEM.d+". Leaders shown; 9% were undecided.";
 
 $("appRows").innerHTML=APP.slice().sort((x,y)=>dt(y.e)-dt(x.e)).map(p=>`<tr><td>${esc(fmt(p.s))} to ${esc(fmt(p.e))}</td><td>${esc(p.p)}</td><td>${esc(p.pop)}${p.n?" · "+p.n.toLocaleString():""}</td><td class="num">${p.a}%</td><td class="num">${p.b}%</td></tr>`).join("");
 
